@@ -1,0 +1,7 @@
+/* Self-hosted open-source fonts (SIL Open Font License). Chinese subsets built locally for this page. */
+@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:400 900;font-display:swap;src:url('../fonts/noto-serif-sc.woff2') format('woff2');}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:400 700;font-display:swap;src:url('../fonts/noto-sans-sc.woff2') format('woff2');}
+@font-face{font-family:'Ma Shan Zheng';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/ma-shan-zheng.woff2') format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500 700;font-display:swap;src:url('../fonts/cormorant-garamond.woff2') format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:500 700;font-display:swap;src:url('../fonts/cormorant-garamond-italic.woff2') format('woff2');}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500 700;font-display:swap;src:url('../fonts/caveat.woff2') format('woff2');}
