@@ -931,6 +931,17 @@
     const VOTE_KEY = 'nightnotes.vote.v1';
     const LIKES_KEY = 'nightnotes.likes.v1';
     const FALLBACK_KEY = 'nightnotes.community.fallback.v1';
+    const API_BASE = (() => {
+      const meta = document.querySelector('meta[name="news-api-base"]');
+      const configured = meta ? String(meta.getAttribute('content') || '').trim().replace(/\/+$/, '') : '';
+      const host = location.hostname;
+      const localHost = host === 'localhost' || host === '::1' || /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host);
+      return (!localHost && /^https?:\/\//.test(configured)) ? configured : '';
+    })();
+    function apiPath(path) {
+      const tail = String(path).replace(/^\/+/, '');
+      return API_BASE ? `${API_BASE}/${tail}` : tail;
+    }
     const EDITOR_NOTES = [
       { id: 'editor-night-01', type: 'habit', nickname: '编辑示例', text: '把充电线留在书桌那头，上床只带一本纸质书。', createdAt: '2026-12-18T22:10:00+08:00', likes: 0, source: 'editor', tone: 0 },
       { id: 'editor-night-02', type: 'habit', nickname: '编辑示例', text: '睡前写下明天最要紧的三件事，写完就对自己说：剩下的，明天再说。', createdAt: '2026-12-18T22:20:00+08:00', likes: 0, source: 'editor', tone: 1 },
@@ -984,7 +995,7 @@
         init.headers['Content-Type'] = 'application/json';
         init.body = options.body;
       }
-      const response = await fetch(path, init);
+      const response = await fetch(apiPath(path), init);
       let data = null;
       try { data = await response.json(); } catch (error) { /* non-JSON error page */ }
       if (!response.ok) {
